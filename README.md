@@ -161,8 +161,6 @@ python preprocessing/collection_filter_sample.py --data data --results preproces
     --out preprocessing/results/collection_filter_validation --rule refined
 ```
 
-The labelled samples of our validation are included in `preprocessing/results/collection_filter_validation/`.
-
 ### Step 2: RQ1, license coverage and license types
 
 **Population:** the 76,995 unique skills (83,193 locations) of `target_population.csv`.
@@ -241,9 +239,6 @@ One annotator labels every item of each sample; a second annotator independently
 
 The samples were drawn before the last correction of the license detection; the corrected detection was evaluated on
 the same items. **[Precision per label for RQ1, RQ2 and RQ3, and Cohen's kappa between the annotators: to be added.]**
-
-The labelled samples of the validation of the skill-collection filter are in
-`preprocessing/results/collection_filter_validation/`.
 
 ### Step 6: Figure
 
