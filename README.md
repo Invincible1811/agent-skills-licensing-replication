@@ -231,7 +231,8 @@ Each RQ folder contains in `manual_verification/`:
 - `*_verification_checklist_*.csv`: the sampled items (repository and path) with the automated result.
 
 One annotator labels every item of each sample; a second annotator independently labels an overlapping subset of
-30%, drawn at random within each label. Each `manual_verification/` folder also contains:
+10% of each sample, drawn at random within each label (25 RQ1 skills, 31 RQ2 locations, 11 RQ3 skills), a share
+within the 10-25% that is typical for estimating intercoder reliability (O'Connor and Joffe, 2020). Each `manual_verification/` folder also contains:
 
 - `*_annotation_sheet*.xlsx`: the filled annotation sheets of both annotators;
 - `comparison_rq*.csv`: every sampled item with the annotation next to the final automated label, from which the
