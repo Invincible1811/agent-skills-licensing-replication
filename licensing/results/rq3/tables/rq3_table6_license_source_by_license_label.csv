@@ -1,0 +1,8 @@
+license_label,license_found_in,skills,skills_pct,skills_ci95_low,skills_ci95_high
+same license in every copy,SKILL.md license field,374,83.67,79.96,86.81
+same license in every copy,skill folder README or package manifest,14,3.13,1.87,5.19
+same license in every copy,skill folder README or package manifest ; skill folder license file,3,0.67,0.23,1.95
+same license in every copy,skill folder license file,56,12.53,9.77,15.92
+license missing in some copies,skill folder README or package manifest,7,15.22,7.57,28.22
+license missing in some copies,skill folder README or package manifest ; skill folder license file,1,2.17,0.38,11.34
+license missing in some copies,skill folder license file,38,82.61,69.28,90.91

@@ -1,0 +1,27 @@
+skill_license_structure,skill_license,number_of_licenses,skill_locations,unique_skills,repositories
+several licenses (AND),CC-BY-4.0 AND Apache-2.0,2,49,49,10
+several licenses (AND),LicenseRef-scancode-commercial-license AND BSD-3-Clause,2,29,16,4
+several licenses (AND),Apache-2.0 AND CC-BY-4.0,2,17,6,4
+several licenses (AND),(MIT AND CC-BY-SA-4.0),2,6,6,4
+several licenses (AND),MIT AND CC-BY-SA-4.0,2,6,6,5
+several licenses (AND),Apache-2.0 AND MIT,2,3,3,2
+several licenses (AND),FTL AND BSD-3-Clause AND MIT AND GPL-2.0-only AND Apache-2.0,5,2,1,2
+several licenses (AND),AGPL-3.0-only AND GPL-1.0-or-later AND LicenseRef-scancode-proprietary-license,3,1,1,1
+several licenses (AND),AGPL-3.0-or-later AND AGPL-3.0-only,2,1,1,1
+several licenses (AND),Apache-2.0 AND (LicenseRef-scancode-generic-cla AND MIT AND BSD-3-Clause) AND MPL-2.0,4,1,1,1
+several licenses (AND),Apache-2.0 AND (MIT AND Apache-2.0 AND (MIT OR Apache-2.0)) AND (MIT AND LicenseRef-scancode-proprietary-license),3,1,1,1
+several licenses (AND),Apache-2.0 AND FTL,2,1,1,1
+several licenses (AND),Apache-2.0 AND Swift-exception,2,1,1,1
+several licenses (AND),CC-BY-4.0 AND LicenseRef-scancode-other-copyleft AND CC-BY-SA-4.0,3,1,1,1
+several licenses (AND),CC-BY-4.0 AND MIT,2,1,1,1
+several licenses (AND),CC-BY-NC-4.0 AND CC-BY-NC-SA-4.0 AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-warranty-disclaimer,3,1,1,1
+several licenses (AND),CC-BY-NC-ND-4.0 AND CC-BY-NC-4.0,2,1,1,1
+several licenses (AND),CC-BY-NC-SA-4.0 AND LicenseRef-scancode-other-copyleft AND CC-BY-NC-4.0,3,1,1,1
+several licenses (AND),CC-BY-SA-4.0 AND LicenseRef-scancode-other-copyleft,2,1,1,1
+several licenses (AND),LicenseRef-scancode-proprietary-license AND LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-other-permissive,2,1,1,1
+choice of licenses (OR),MIT OR Apache-2.0,2,14,12,5
+choice of licenses (OR),Unlicense OR MIT,2,8,8,1
+choice of licenses (OR),Apache-2.0 AND (UPL-1.0 OR Apache-2.0),2,3,3,1
+choice of licenses (OR),(BSD-3-Clause OR Apache-2.0) AND Apache-2.0,2,1,1,1
+choice of licenses (OR),Apache-2.0 OR LGPL-3.0-only,2,1,1,1
+choice of licenses (OR),Apache-2.0 OR MIT,2,1,1,1

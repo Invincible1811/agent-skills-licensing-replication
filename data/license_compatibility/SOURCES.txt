@@ -1,0 +1,37 @@
+License compatibility data used by RQ2 and RQ3
+
+The files in this folder are the exact copies used for the results reported in the paper. They are
+included so that the analysis does not depend on later versions of the sources.
+
+osadl_matrix.csv
+  OSADL Open Source License Compatibility Matrix, CSV export (121 x 121 licenses, SPDX identifiers).
+  Source: Open Source Automation Development Lab (OSADL) eG,
+          https://www.osadl.org/fileadmin/checklists/matrix.html
+  Downloaded on 4 December 2026. Unchanged.
+  Row = leading (including) license; column = license of the included work.
+  Values: Yes, No, Unknown, Same, Check dependency. Creative Commons licenses are not covered.
+  License of the data: Creative Commons Attribution 4.0 International (CC BY 4.0), (c) OSADL eG.
+
+cc_adapters_license_chart.csv   (primary Creative Commons source; directional)
+  "Adapter's license chart" from the Creative Commons FAQ, https://creativecommons.org/faq/
+  (question: "If I derive or adapt material offered under a Creative Commons license, which CC license(s)
+  can I use?"). Downloaded on 9 December 2026 and converted from the HTML table to CSV.
+  Row = license of the original (included) work; column = license of the adapter (including work).
+  Yes; "Yes (not recommended)" = permitted but discouraged by Creative Commons; No.
+  PD = public domain (CC0 or Public Domain Mark).
+  Complemented by the one-way compatibility of CC BY-SA 4.0 with GPL-3.0 stated on
+  https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/
+  (BY-SA 4.0 material may be included in a GPL-3.0 work, not the reverse).
+
+cc_collections_chart.csv
+  Second table of the same FAQ page: which original works may be placed unmodified in a commercial or
+  noncommercial collection. Empty cells on the page are recorded as No. Reference only.
+
+cc_compatibility_chart.csv
+  Transcription of the Creative Commons license compatibility chart,
+  https://wiki.creativecommons.org/wiki/Wiki/cc_license_compatibility (downloaded on 9 December 2026).
+  The chart is symmetric (whether two works can be combined in one adaptation). Reference only; the
+  directional adapter's chart above is used for the comparison.
+
+License of the Creative Commons material: Creative Commons Attribution 4.0 International (CC BY 4.0),
+(c) Creative Commons.

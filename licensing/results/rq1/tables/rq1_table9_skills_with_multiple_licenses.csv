@@ -1,0 +1,3 @@
+has_multiple_licenses,unique_skills,unique_skills_pct,unique_skills_ci95_low,unique_skills_ci95_high,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high
+yes,301,3.48,3.11,3.89,336,3.3,2.97,3.67
+no,8346,96.52,96.11,96.89,9844,96.7,96.33,97.03

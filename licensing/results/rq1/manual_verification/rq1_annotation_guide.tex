@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{titleblue}{HTML}{34496E}
+\titleformat*{\section}{\large\bfseries}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.2ex}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\parskip}{0.6ex}
+\setlist{itemsep=0.6ex, topsep=0.6ex}
+\newcommand{\f}[1]{\texttt{#1}}
+
+\begin{document}
+
+{\color{titleblue}\LARGE Manual Skill License Identification\par}
+\vspace{1.2ex}
+{\small Annotation guide for RQ1: To what extent are agent skills covered by a license, and which licenses do they use?\par}
+\vspace{0.8ex}
+\hrule
+
+\section*{Purpose and materials}
+Each annotator independently determines, for every skill in the sample, whether the skill is covered by a license,
+which license or licenses apply, and in which file each license is declared. The two annotations are later compared
+with each other and with the automated detection. Annotators must work independently: do not discuss individual
+skills with the other annotator until both annotation sheets are complete.
+
+The materials are (i) the archive \f{rq1\_annotation\_sample\_240\_skills.zip}, (ii) the annotation sheet
+\f{rq1\_annotation\_sheet.xlsx}, and (iii) this guide. Before starting, enter your annotator code (as assigned) in the
+\emph{Annotator} cell at the top of the sheet.
+
+\section*{Setting up the workspace}
+\begin{enumerate}[label=(\alph*)]
+  \item Unzip the archive and open its top-level folder in VS Code (\emph{File $\rightarrow$ Open Folder}) or in
+        another IDE or editor that shows the folder tree. An IDE is required because several folders begin with a dot
+        (e.g.\ \f{.claude}, \f{.agents}); these are hidden in Finder and Windows Explorer but visible in the IDE.
+  \item Each skill has one folder named \f{NNN\_skill-name}, where \f{NNN} is the \emph{Sample no.}\ in the sheet;
+        locate the folder by this number. Annotate the skills in the order of the sheet.
+  \item Inside a skill folder, every file is stored at its original path in the GitHub repository. The \f{SKILL.md}
+        is located at the path given in the \emph{SKILL.md path} column; the folder that contains it is the
+        \emph{skill's own folder}.
+  \item The annotation considers \textbf{only the skill's own files}: the \f{SKILL.md}, the files in the skill's own
+        folder, and the files in subfolders of that folder. Folders above the skill's own folder, including the
+        repository root, are not part of the skill and are not included. If the \f{SKILL.md} lies directly at the
+        repository root, the repository root is the skill's own folder.
+  \item The folder contains only the skill's own files that may carry licensing information: the \f{SKILL.md};
+        license files (\f{LICENSE}, \f{COPYING}, \f{NOTICE}, REUSE \f{LICENSES/}); READMEs; package manifests (e.g.\
+        \f{package.json}, \f{pyproject.toml}); REUSE metadata; and third-party notices. Other files are not included.
+  \item Judge only from the files in the folder. Do not consult the repository on GitHub: it may have changed since
+        the data were collected, and files outside the skill's own folder are out of scope. External sources may be
+        used only to identify a license (Step 1(d)).
+  \item To search one skill, right-click its folder in the IDE and choose \emph{Find in Folder} (VS Code), or use the
+        global search (\f{Cmd/Ctrl+Shift+F}) with the folder entered in \emph{files to include}.
+\end{enumerate}
+
+\section*{Annotation algorithm}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Identify licenses by reviewing every file of the skill.}
+  \begin{enumerate}[label=(\alph*)]
+    \item \textbf{Main license (License 1).} Determine the license that applies to the skill itself, using the
+          first declaration found in the following order:
+    \begin{enumerate}[label=\roman*.]
+      \item \f{SKILL.md}: the \f{license:} field in the YAML front matter (the block between the two \f{-{}-{}-} lines at
+            the top of the file, including nested fields such as \f{metadata:} $\rightarrow$ \f{license:}), and any
+            licensing statement in the body of the file.
+      \item A license file in the skill's own folder: \f{LICENSE}, \f{LICENSE.md}, \f{LICENSE.txt}, \f{COPYING},
+            or a REUSE \f{LICENSES/} subfolder. If \f{SKILL.md} refers to a file (e.g.\ ``Complete terms in
+            LICENSE.txt''), use the license stated in that file. If the referenced file is not among the skill's own
+            files, the reference alone is not a license; note it in \emph{Notes}.
+      \item If neither of the above exists: a license stated in a README in the skill's own folder (a \emph{License}
+            section, a license badge such as \f{img.shields.io/badge/license-MIT}, or a sentence such as ``released
+            under the MIT License'') or in the license field of a package manifest in that folder (e.g.\
+            \f{"license": "MIT"} in \f{package.json}, \f{license = "Apache-2.0"} in \f{pyproject.toml}).
+    \end{enumerate}
+    Some skills include accompanying skills or bundled components in subfolders of the skill folder. Review these
+    separately, but do not use their licensing information to determine the main skill's license, as they may be
+    subject to different licensing terms. Useful search keywords include: ``license'', ``licence'', ``licensing'',
+    ``licensed under'', ``released under'', ``distributed under'', ``SPDX-License-Identifier'', ``copyright'',
+    ``(c)'', ``all rights reserved'', ``permission'', ``terms'', ``conditions'', ``notice'', ``public domain'',
+    ``creativecommons'', ``GPL'', ``MIT'', ``Apache'', ``BSD'', ``proprietary'', ``third-party'', and
+    ``attribution''.
+    \item \textbf{Additional license (License 2).} Review the remaining files of the skill's own folder, including
+          license files, READMEs, package manifests and REUSE metadata. Record every further license that is declared
+          for the skill and that differs from License 1 (e.g.\ \f{SKILL.md} declares \f{MIT} while the skill folder's
+          \f{LICENSE} contains the Apache License 2.0). A license that is declared repeatedly (e.g.\ MIT in both
+          \f{SKILL.md} and the skill folder's \f{LICENSE}) is recorded once, as License 1. If more than two licenses apply, record the remaining ones in
+          \emph{Notes}.
+    \item \textbf{Third-party and dependency licenses.} Licenses that apply to components the skill uses or bundles,
+          rather than to the skill itself (e.g.\ a \f{NOTICE} or \f{THIRD\_PARTY\_NOTICES} file, a \f{LICENSE} of
+          bundled code in a subfolder such as \f{references/\dots/LICENSE}, or ``this step requires FFmpeg (GPL)''), are not licenses of the skill. Mention them in \emph{Notes}, without treating them as License 1 or
+          License 2.
+    \item \textbf{Consult official license texts and authoritative sources}, such as the SPDX License List
+          (\url{https://spdx.org/licenses/}), the Open Source Initiative (\url{https://opensource.org/licenses}),
+          Creative Commons (\url{https://creativecommons.org/licenses/}) and the respective license authors, where
+          needed to decide whether a statement is a license and whether two statements declare the same license or
+          different licenses (e.g.\ \f{SKILL.md} states \f{MIT} while the skill folder's \f{LICENSE} contains the text
+          of the Apache License 2.0).
+  \end{enumerate}
+
+  \item \textbf{Record each license.} For License 1 and License 2, fill in two columns:
+  \begin{itemize}
+    \item \emph{As written}: the declaration exactly as it appears in the file, quoted briefly, without interpreting
+          or standardising it (e.g.\ \f{license: MIT}; ``Licensed under the Apache License, Version 2.0'';
+          ``dual-licensed under MIT or Apache-2.0''). For a full license text, copy its title line (e.g.\ ``MIT
+          License''); if it has no title, copy its first sentence. If one file states different licenses for different
+          parts of the content (e.g.\ code under one license and documentation under another), record them as
+          License 1 and License 2 with the same file.
+    \item \emph{File}: the name of the file in which the license is declared (e.g.\ \f{SKILL.md}, \f{LICENSE},
+          \f{README.md}, \f{package.json}). Add the folder in brackets, e.g.\ \f{LICENSE (skill folder)}, or the
+          subfolder, e.g.\ \f{LICENSE (scripts/)}.
+  \end{itemize}
+
+  \item \textbf{Assign the coverage decision} in the column \emph{License present?}:
+  \begin{itemize}
+    \item \textbf{Yes}: at least one license applies to the skill, from any of the sources in Step 1(a), including a
+          README or a package manifest alone. License 1 is then filled in.
+    \item \textbf{No}: none of the skill's own files declares a license for the skill. A copyright line on its own
+          (e.g.\ ``Copyright (c) 2025 Jane Doe'') is not a license; third-party licenses (Step 1(c)) and references
+          to a license file that is not among the skill's own files (e.g.\ ``See repository LICENSE'') do not count. Leave the
+          license columns empty.
+    \item \textbf{Unclear}: the files contain licensing information whose meaning or scope cannot be resolved, for
+          example a \f{license:} field whose value is not a recognisable license (e.g.\ ``Internal project usage''),
+          or contradictory statements whose scope cannot be determined. Explain the reason in \emph{Notes}.
+  \end{itemize}
+
+  \item \textbf{Record concise notes.} State the reason for any decision that was not straightforward, and identify
+        the relevant files. Mention references to other skills, bundled components and dependencies where relevant.
+\end{enumerate}
+
+\section*{Edge cases}
+\begin{itemize}
+  \item \textbf{Placeholders.} Values such as \f{license: TBD}, \f{license: ""}, \f{license: see repository} without
+        a corresponding file, or a template that names no license are not licenses.
+  \item \textbf{Unfilled license templates.} A license text with unfilled fields (e.g.\ \f{Copyright (c) [year]
+        [fullname]} in an MIT text) is still that license.
+  \item \textbf{License file versus declared name.} If a \f{LICENSE} file contains a different license from the one
+        named in \f{SKILL.md}, record the \f{SKILL.md} license as License 1 and the license file's license as License
+        2, and describe the discrepancy in \emph{Notes}.
+  \item \textbf{Copies of license texts in subfolders} that belong to bundled code (e.g.\
+        \f{scripts/vendor/LICENSE}) concern that code; treat them as in Step 1(c).
+  \item \textbf{Associated files in another language.} All skills in the sample are written in English, but an
+        associated file (e.g.\ a README) may occasionally be in another language. Record any license it declares in
+        the same way, and state the language in \emph{Notes}.
+\end{itemize}
+
+\section*{Quality rules}
+\begin{itemize}
+  \item Complete one row per skill; do not add, delete, sort or reorder rows, and edit only the yellow columns.
+  \item Do not leave \emph{License present?} empty. When it is \emph{No}, leave the license columns empty.
+  \item Record what the files state, not what is likely or intended.
+  \item The example row at the top of the sheet illustrates the expected format and is not part of the sample.
+\end{itemize}
+
+\section*{Columns of the annotation sheet}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Column & Content \\
+\midrule
+Sample no., Skill folder, Skill name, Repository, SKILL.md path & Identification of the skill (pre-filled; do not edit). \\
+License present? & Yes, No or Unclear (Step 3). \\
+License 1 -- as written / file & The main license (Step 1(a), Step 2). \\
+License 2 -- as written / file & An additional license (Step 1(b), Step 2). \\
+Notes & Reasons, relevant files, further licenses and third-party licenses (Steps 1(b), 1(c), 4). \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

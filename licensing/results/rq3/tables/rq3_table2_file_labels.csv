@@ -1,0 +1,4 @@
+files_label,skills,skills_pct,skills_ci95_low,skills_ci95_high,copies
+same files,398,80.73,77.02,83.97,997
+files changed,18,3.65,2.32,5.7,97
+files missing in some copies,77,15.62,12.68,19.09,371

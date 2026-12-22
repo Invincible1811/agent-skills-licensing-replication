@@ -1,0 +1,17 @@
+# Python 3.11 (the results were produced with Python 3.11).
+# Install in a virtual environment:
+#   python3.11 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# ScanCode Toolkit on macOS with Apple silicon also needs libmagic:
+#   brew install libmagic
+#   export TYPECODE_LIBMAGIC_PATH=/opt/homebrew/lib/libmagic.dylib
+#   export TYPECODE_LIBMAGIC_DB_PATH=/opt/homebrew/share/misc/magic.mgc
+
+duckdb>=1.1              # all scripts (results produced with 1.5 and 2.0)
+numpy                    # preprocessing
+fasttext==0.9.3          # preprocessing: language identification
+scancode-toolkit==33.0.0 # RQ1: license detection (not needed with --skip-detection)
+openpyxl>=3.0            # annotation sheets
+matplotlib>=3.8          # results figure

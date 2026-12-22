@@ -1,0 +1,19 @@
+coverage_level,population_step,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high,unique_skills,repositories
+skill license,skill folder is the repository root,1475,16.1,15.36,16.87,1474,1475
+skill license,several licenses (AND),125,1.36,1.15,1.62,100,44
+skill license,choice of licenses (OR),23,0.25,0.17,0.38,21,7
+skill license,no identifiable license,1,0.01,0.0,0.06,1,1
+skill license,further license in the skill's own files,37,0.4,0.29,0.56,33,34
+skill license,compared,7499,81.87,81.06,82.64,6215,2817
+README license,skill folder is the repository root,264,36.31,32.9,39.87,263,264
+README license,several licenses (AND),4,0.55,0.21,1.41,4,4
+README license,choice of licenses (OR),5,0.69,0.29,1.6,5,3
+README license,no identifiable license,3,0.41,0.14,1.21,3,2
+README license,further license in the skill's own files,4,0.55,0.21,1.41,4,4
+README license,compared,447,61.49,57.9,64.95,428,286
+all,skill folder is the repository root,1739,17.59,16.85,18.35,1737,1739
+all,several licenses (AND),129,1.3,1.1,1.55,104,48
+all,choice of licenses (OR),28,0.28,0.2,0.41,26,10
+all,no identifiable license,4,0.04,0.02,0.1,4,3
+all,further license in the skill's own files,41,0.41,0.31,0.56,37,38
+all,compared,7946,80.37,79.57,81.14,6641,3056

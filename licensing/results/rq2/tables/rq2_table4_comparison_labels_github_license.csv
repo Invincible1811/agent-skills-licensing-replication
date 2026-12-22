@@ -1,0 +1,6 @@
+comparison_label_github,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high,unique_skills,repositories
+identical,4600,57.89,56.8,58.97,4103,1712
+different but compatible,1218,15.33,14.55,16.14,999,597
+conflicting,5,0.06,0.03,0.15,5,4
+compatibility unknown,710,8.94,8.33,9.58,654,268
+only one side licensed,1413,17.78,16.96,18.64,1218,556

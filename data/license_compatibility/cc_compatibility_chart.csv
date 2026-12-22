@@ -1,0 +1,9 @@
+license,PDM,CC0,CC-BY,CC-BY-SA,CC-BY-NC,CC-BY-ND,CC-BY-NC-SA,CC-BY-NC-ND
+PDM,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+CC0,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+CC-BY,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+CC-BY-SA,Yes,Yes,Yes,Yes,No,No,No,No
+CC-BY-NC,Yes,Yes,Yes,No,Yes,No,Yes,No
+CC-BY-ND,No,No,No,No,No,No,No,No
+CC-BY-NC-SA,Yes,Yes,Yes,No,Yes,No,Yes,No
+CC-BY-NC-ND,No,No,No,No,No,No,No,No

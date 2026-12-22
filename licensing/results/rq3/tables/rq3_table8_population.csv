@@ -1,0 +1,8 @@
+population_step,skills,skills_pct,skills_ci95_low,skills_ci95_high,copies
+no copy carries a license,1956,79.32,77.68,80.87,4879
+a copy has an undetermined license,2,0.08,0.02,0.3,43
+a copy has several licenses (AND),12,0.49,0.28,0.85,35
+a copy has a choice of licenses (OR),0,0.0,0.0,0.16,0
+a copy has a further license in its own files,3,0.12,0.04,0.36,7
+compared,493,19.99,18.46,21.62,1465
+same-repository duplicate locations (not compared),,,,,395

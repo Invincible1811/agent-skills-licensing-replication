@@ -1,0 +1,55 @@
+comparison_label,skill_license,repo_all_licenses,conflicting_repo_licenses,compatibility_basis,skill_locations,unique_skills,repositories
+conflicting,AGPL-3.0-only,AGPL-3.0-only ; Apache-2.0 AND AGPL-3.0-only AND MIT,Apache-2.0 AND AGPL-3.0-only AND MIT,OSADL,8,8,1
+conflicting,MPL-2.0,(Apache-2.0 OR MIT) ; (BSD-3-Clause OR Apache-2.0) AND MIT ; Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND LGPL-2.0-or-later AND LGPL-3.0-only AND (Apache-2.0 OR MIT),(Apache-2.0 OR MIT) ; (BSD-3-Clause OR Apache-2.0) AND MIT ; Apache-2.0 AND MIT AND Apache-2.0 WITH LLVM-exception AND LGPL-2.0-or-later AND LGPL-3.0-only AND (Apache-2.0 OR MIT),OSADL,6,6,1
+conflicting,AGPL-3.0-only,AGPL-3.0-only ; AGPL-3.0-only AND GPL-3.0-only ; AGPL-3.0-only AND LicenseRef-scancode-agpl-2.0 ; AGPL-3.0-or-later AND LicenseRef-scancode-commercial-license,AGPL-3.0-or-later AND LicenseRef-scancode-commercial-license,OSADL,3,3,1
+conflicting,GPL-3.0-only,GPL-3.0-only ; GPL-3.0-only AND GPL-3.0-or-later AND LicenseRef-scancode-proprietary-license,GPL-3.0-only AND GPL-3.0-or-later AND LicenseRef-scancode-proprietary-license,OSADL,2,2,1
+conflicting,Apache-2.0,LGPL-2.1-only,LGPL-2.1-only,OSADL,2,2,1
+conflicting,GPL-3.0-only,GPL-3.0-only ; GPL-3.0-or-later,GPL-3.0-or-later,OSADL,1,1,1
+conflicting,GPL-3.0-or-later,MIT,MIT,OSADL,1,1,1
+conflicting,CC-BY-NC-SA-4.0,CC-BY-NC-SA-4.0 ; CC-BY-NC-SA-4.0 AND CC-BY-NC-4.0,CC-BY-NC-SA-4.0 AND CC-BY-NC-4.0,Creative Commons,1,1,1
+conflicting,CC-BY-NC-SA-4.0,CC-BY-NC-SA-4.0 ; CC-BY-NC-SA-4.0 AND CC-BY-4.0 AND CC-BY-NC-4.0 AND MIT,CC-BY-NC-SA-4.0 AND CC-BY-4.0 AND CC-BY-NC-4.0 AND MIT,Creative Commons,1,1,1
+conflicting,AGPL-3.0-only,(MIT OR Apache-2.0) ; Apache-2.0 ; MIT,(MIT OR Apache-2.0) ; Apache-2.0 ; MIT,OSADL,1,1,1
+conflicting,AGPL-3.0-only,(AGPL-3.0-or-later OR BSD-3-Clause) AND AGPL-3.0-only WITH LicenseRef-scancode-agpl-generic-additional-terms ; AGPL-3.0-only,(AGPL-3.0-or-later OR BSD-3-Clause) AND AGPL-3.0-only WITH LicenseRef-scancode-agpl-generic-additional-terms,OSADL,1,1,1
+conflicting,LGPL-3.0-only,GPL-3.0-or-later,GPL-3.0-or-later,OSADL,1,1,1
+conflicting,LGPL-3.0-only,LGPL-2.0-or-later AND LGPL-3.0-or-later ; LGPL-3.0-only,LGPL-2.0-or-later AND LGPL-3.0-or-later,OSADL,1,1,1
+conflicting,LGPL-3.0-only,LGPL-3.0-only ; MIT,MIT,OSADL,1,1,1
+different but compatible,Apache-2.0,MIT,,OSADL,373,287,217
+different but compatible,MIT,Apache-2.0,,OSADL,340,306,163
+different but compatible,MIT,AGPL-3.0-only,,OSADL,64,60,32
+different but compatible,MIT,GPL-3.0-only,,OSADL,56,50,32
+different but compatible,MIT,Apache-2.0 ; MIT,,OSADL,48,42,16
+different but compatible,Apache-2.0,Apache-2.0 ; MIT,,OSADL,35,31,12
+different but compatible,MIT,AGPL-3.0-only ; AGPL-3.0-or-later,,OSADL,33,15,9
+different but compatible,Apache-2.0,Apache-2.0 ; Apache-2.0 OR LGPL-3.0-only,,OSADL,28,28,7
+different but compatible,Apache-2.0,AGPL-3.0-only,,OSADL,27,26,16
+different but compatible,MIT,ISC ; MIT,,OSADL,26,26,8
+different but compatible,Apache-2.0,Apache-2.0 ; MIT AND Apache-2.0,,OSADL,23,23,5
+different but compatible,Apache-2.0,GPL-3.0-only,,OSADL,19,16,11
+different but compatible,Apache-2.0,Apache-2.0 ; Apache-2.0 AND MIT,,OSADL,18,18,4
+different but compatible,MIT,Apache-2.0 ; Apache-2.0 OR LGPL-3.0-only,,OSADL,17,17,3
+different but compatible,MIT,GPL-3.0-only ; GPL-3.0-or-later,,OSADL,16,16,4
+different but compatible,MIT,ISC,,OSADL,16,16,8
+different but compatible,MIT,GPL-2.0-or-later ; MIT,,OSADL,15,4,1
+different but compatible,AGPL-3.0-or-later,AGPL-3.0-only ; AGPL-3.0-or-later,,OSADL,15,15,6
+different but compatible,Apache-2.0,Apache-2.0 ; Apache-2.0 AND ECL-2.0 AND LicenseRef-scancode-warranty-disclaimer,,OSADL,15,15,1
+different but compatible,MIT,Apache-2.0 AND LicenseRef-scancode-warranty-disclaimer,,OSADL,15,10,1
+compatibility unknown,LicenseRef-scancode-proprietary-license,MIT,,,23,23,8
+compatibility unknown,MIT,MIT AND LicenseRef-scancode-proprietary-license,,,22,22,3
+compatibility unknown,MIT,MIT ; OFL-1.1,,,21,15,9
+compatibility unknown,BSD-3-Clause,(BSD-3-Clause OR Apache-2.0) AND LicenseRef-scancode-proprietary-license ; BSD-2-Clause,,OSADL,19,19,2
+compatibility unknown,MIT,MIT,,,16,16,5
+compatibility unknown,LicenseRef-scancode-proprietary-license,Apache-2.0,,,14,10,4
+compatibility unknown,CC-BY-SA-4.0,CC-BY-SA-4.0 ; CC-BY-SA-4.0 AND LicenseRef-scancode-other-copyleft,,,14,14,2
+compatibility unknown,Apache-2.0,CC-BY-4.0 AND Apache-2.0,,,13,13,2
+compatibility unknown,MIT,MIT ; MIT AND LicenseRef-scancode-proprietary-license,,,12,12,5
+compatibility unknown,MIT,MIT ; MIT AND CC-BY-NC-4.0 AND CC-BY-NC-SA-4.0,,,11,6,1
+compatibility unknown,MIT,CC-BY-NC-4.0,,,11,11,2
+compatibility unknown,Apache-2.0,BUSL-1.1 AND AGPL-3.0-only AND GPL-3.0-only ; BUSL-1.1 AND LicenseRef-scancode-cockroachdb-use-grant-bsl-1.1 AND AGPL-3.0-only AND BSD-3-Clause AND LicenseRef-scancode-generic-cla AND GPL-3.0-only WITH LicenseRef-scancode-gpl-generic-additional-terms,,OSADL,10,10,1
+compatibility unknown,AGPL-3.0-or-later,AGPL-3.0-only ; AGPL-3.0-only AND LicenseRef-scancode-proprietary-license ; AGPL-3.0-or-later,,OSADL,10,10,1
+compatibility unknown,MIT,CC-BY-NC-4.0 ; CC-BY-NC-SA-4.0,,,9,9,1
+compatibility unknown,Unlicense,LicenseRef-scancode-public-domain AND Unlicense ; Unlicense,,,8,8,1
+compatibility unknown,MIT,GD AND MIT ; MIT,,,8,4,4
+compatibility unknown,MIT,(MPL-2.0 OR EPL-1.0) AND LicenseRef-scancode-proprietary-license ; MPL-2.0,,OSADL,8,8,1
+compatibility unknown,Apache-2.0,Apache-2.0 AND SSPL-1.0 AND AGPL-3.0-or-later AND AGPL-3.0-only AND MIT AND LicenseRef-scancode-other-copyleft AND LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-infineon-free AND GPL-1.0-or-later ; Xerox,,OSADL,8,8,1
+compatibility unknown,Apache-2.0,Apache-2.0 ; Apache-2.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND CDDL-1.0 AND CDDL-1.1 AND EPL-1.0 AND EPL-2.0 AND WTFPL AND ISC,,OSADL,8,8,1
+compatibility unknown,Apache-2.0,AGPL-3.0-only ; Apache-2.0 ; Apache-2.0 AND CC-BY-4.0 AND AGPL-3.0-only AND JSON ; CC-BY-4.0,,OSADL,7,7,1

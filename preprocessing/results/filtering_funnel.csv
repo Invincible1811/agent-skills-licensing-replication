@@ -1,0 +1,12 @@
+step,description,skill_files,unique_skills,repositories
+1_all,all skill files in skills.csv,3334508,1697401,253408
+2_usable,status OK (not missing or quarantined),3334380,1697293,253407
+3_readable,SKILL.md found and read in the archive,3334096,1697233,253399
+4_valid,valid header (name + description) and at least 20 words,3065067,1511056,237715
+5_deduplicated,one row per unique skill text,1511056,1511056,237715
+6_english,English with confidence >= 0.5,1294737,1294737,210637
+7_not_fork,repository is not a fork,1294734,1294734,210634
+8_min_stars,repository has at least 10 stars,416076,416076,28217
+9_not_archived,repository is not archived (status unavailable: retained),396167,396167,27818
+10_not_collection,repository is not a skill collection (name or description contains awesome or collection together with an agent term),356707,356707,27245
+11_not_outlier,"repository has at most 16 skills (Tukey upper fence Q3 + 1.5 IQR; Q1 = 1, Q3 = 7)",76995,76995,24102

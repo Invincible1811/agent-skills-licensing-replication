@@ -1,0 +1,6 @@
+comparison_label,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high,unique_skills,repositories
+identical,4938,62.14,61.07,63.2,4402,1850
+different but compatible,1589,20.0,19.13,20.89,1308,725
+conflicting,30,0.38,0.26,0.54,30,14
+compatibility unknown,592,7.45,6.89,8.05,533,242
+only one side licensed,797,10.03,9.39,10.71,691,325

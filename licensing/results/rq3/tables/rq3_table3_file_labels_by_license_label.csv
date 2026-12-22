@@ -1,0 +1,7 @@
+license_label,files_label,skills,skills_pct,skills_ci95_low,skills_ci95_high
+same license in every copy,same files,398,89.04,85.8,91.61
+same license in every copy,files changed,17,3.8,2.39,6.01
+same license in every copy,files missing in some copies,32,7.16,5.12,9.93
+license missing in some copies,same files,0,0.0,0.0,7.71
+license missing in some copies,files changed,1,2.17,0.38,11.34
+license missing in some copies,files missing in some copies,45,97.83,88.66,99.62

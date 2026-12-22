@@ -1,0 +1,11 @@
+coverage_level,comparison_label,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high,unique_skills,repositories
+skill license,identical,4619,61.59,60.49,62.69,4095,1674
+skill license,different but compatible,1532,20.43,19.53,21.36,1253,691
+skill license,conflicting,27,0.36,0.25,0.52,27,11
+skill license,compatibility unknown,569,7.59,7.01,8.21,510,228
+skill license,only one side licensed,752,10.03,9.37,10.73,648,296
+README license,identical,319,71.36,67.01,75.36,308,193
+README license,different but compatible,57,12.75,9.97,16.16,55,46
+README license,conflicting,3,0.67,0.23,1.95,3,3
+README license,compatibility unknown,23,5.15,3.45,7.6,23,16
+README license,only one side licensed,45,10.07,7.61,13.21,43,33

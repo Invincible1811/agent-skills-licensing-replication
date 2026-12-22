@@ -1,0 +1,4 @@
+license_label,skills,skills_pct,skills_ci95_low,skills_ci95_high,copies
+same license in every copy,447,90.67,87.78,92.93,1200
+license missing in some copies,46,9.33,7.07,12.22,265
+different licenses across copies,0,0.0,0.0,0.77,0

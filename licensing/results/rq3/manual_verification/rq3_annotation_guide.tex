@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{titleblue}{HTML}{34496E}
+\titleformat*{\section}{\large\bfseries}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.2ex}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\parskip}{0.6ex}
+\setlist{itemsep=0.6ex, topsep=0.6ex}
+\newcommand{\f}[1]{\texttt{#1}}
+
+\begin{document}
+
+{\color{titleblue}\LARGE Manual Comparison of Skill Copies\par}
+\vspace{1.2ex}
+{\small Annotation guide for RQ3: When a skill is copied into other repositories, do its copies keep the same files and
+the same license, or is the license lost in copying?\par}
+\vspace{0.8ex}
+\hrule
+
+\section*{Purpose and materials}
+Each annotator independently determines, for every skill in the sample, whether its copies in different repositories
+contain the same files, which license each copy carries, whether the license is missing in some copies, and, if so,
+why. The two annotations are later compared with each other and with the automated comparison. Annotators must work
+independently: do not discuss individual skills with the other annotator until both annotation sheets are complete.
+
+The materials are (i) the archive \f{rq3\_annotation\_sample\_86\_skills.zip}, (ii) the annotation sheet
+\f{rq3\_annotation\_sheet.xlsx}, and (iii) this guide. Before starting, enter your annotator code (as assigned) in the
+\emph{Annotator} cell at the top of the sheet.
+
+\section*{Setting up the workspace}
+\begin{enumerate}[label=(\alph*)]
+  \item Unzip the archive and open its top-level folder in VS Code (\emph{File $\rightarrow$ Open Folder}) or in
+        another IDE or editor that shows the folder tree. An IDE is required because several folders begin with a dot
+        (e.g.\ \f{.claude}, \f{.agents}); these are hidden in Finder and Windows Explorer but visible in the IDE.
+  \item Each skill has one folder named \f{NNN\_skill-name}, where \f{NNN} is the \emph{Sample no.}\ in the sheet;
+        locate the folder by this number. Annotate the skills in the order of the sheet.
+  \item Inside a skill folder there is one subfolder per copy, named after the repository of the copy (\f{owner\_\_repo},
+        i.e.\ \f{owner/repo} with the slash replaced by two underscores). The repositories are listed in the column
+        \emph{Repositories of the copies}.
+  \item Inside each copy's subfolder, every file is stored at its original path in that repository. The folder that
+        contains the \f{SKILL.md} is the \emph{skill's own folder} of that copy. The \f{SKILL.md} is identical in all
+        copies of a skill: this is how copies are identified.
+  \item Each copy contains only the skill's own files that may carry licensing information: the \f{SKILL.md} and the
+        license files (\f{LICENSE}, \f{LICENSE.txt}, \f{COPYING}, REUSE \f{LICENSES/}), READMEs, package manifests
+        (e.g.\ \f{package.json}, \f{pyproject.toml}), REUSE metadata and notice files in the skill's own folder and its
+        subfolders. Other files of the skill (e.g.\ scripts) and all files outside the skill's own folder are not
+        included. If the \f{SKILL.md} of a copy lies directly at the repository root, the repository root is the
+        skill's own folder, and its files at the root are included.
+  \item Judge only from the files in the folder. Do not consult the repositories on GitHub: they may have changed since
+        the data were collected. External sources may be used only to identify a license.
+  \item To compare two files, select both in the VS Code explorer, right-click and choose \emph{Compare Selected}.
+\end{enumerate}
+
+\section*{Annotation algorithm}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Compare the files of the copies.} For each copy, list the files of the skill's own folder and its
+        subfolders, other than the \f{SKILL.md}, by their path relative to the skill's own folder (e.g.\
+        \f{LICENSE.txt}, \f{references/README.md}). Compare these lists across the copies.
+  \begin{itemize}
+    \item \emph{Same files in every copy?}
+    \begin{itemize}
+      \item \textbf{Yes}: every copy has the same files, and each file has the same content in every copy.
+      \item \textbf{No}: at least one copy lacks a file that another copy has, or a file with the same path has
+            different content in different copies. Differences in line endings or trailing whitespace alone count as
+            different content.
+      \item \textbf{Unclear}: the comparison cannot be completed. Explain the reason in \emph{Notes}.
+    \end{itemize}
+    \item \emph{Files that differ}: each file that is missing in some copies or has different content, with the copies
+          concerned (e.g.\ \f{LICENSE.txt (missing in owner-b/repo-b)}; \f{README.md (content differs)}). Leave empty
+          when the answer is Yes.
+  \end{itemize}
+
+  \item \textbf{Identify the license of each copy.} For each copy separately, consider only its own files and use the
+        first declaration found in the following order:
+  \begin{enumerate}[label=(\alph*)]
+    \item the \f{license:} field in the YAML front matter of \f{SKILL.md} (the block between the two \f{-{}-{}-} lines
+          at the top of the file, including nested fields such as \f{metadata:} $\rightarrow$ \f{license:});
+    \item a license file in the skill's own folder. If \f{SKILL.md} refers to a file (e.g.\ ``Complete terms in
+          LICENSE.txt''), use the license stated in that file. If the referenced file is not present in the copy, the
+          reference alone is not a license of that copy;
+    \item a license stated in a README or in the license field of a package manifest in the skill's own folder.
+  \end{enumerate}
+  Licenses of bundled components in subfolders (e.g.\ \f{references/\dots/LICENSE}), \f{NOTICE} files and third-party
+  listings are not licenses of the skill. Record in \emph{License of each copy -- as written}, for every copy, the
+  repository, the file and the declaration quoted briefly (e.g.\ \f{owner-a/repo-a: SKILL.md, license: MIT;
+  owner-b/repo-b: none}). For a full license text, quote its title line (e.g.\ ``Apache License, Version 2.0'').
+
+  \item \textbf{Compare the licenses of the copies.}
+  \begin{itemize}
+    \item \emph{Same license in every copy?}
+    \begin{itemize}
+      \item \textbf{Yes}: every copy carries the same license.
+      \item \textbf{No}: at least one copy carries no license, or the copies carry different licenses. Differences in
+            version or variant count as different licenses (e.g.\ \f{GPL-3.0-only} and \f{GPL-3.0-or-later}).
+      \item \textbf{Unclear}: a license cannot be identified with confidence. Explain the reason in \emph{Notes}.
+    \end{itemize}
+    \item \emph{License missing in some copies?} \textbf{Yes} if at least one copy carries a license and at least one
+          copy carries none; \textbf{No} otherwise; \textbf{Unclear} if this cannot be determined.
+  \end{itemize}
+
+  \item \textbf{Determine the cause of a missing license.} When the license is missing in some copies, compare the
+        copies without a license with the copies that carry one, and choose in \emph{Cause of the missing license}:
+  \begin{itemize}
+    \item \textbf{License file missing}: the file that declares the license in the licensed copies (e.g.\
+          \f{LICENSE.txt}, or the README with the license section) is not present in the copy without a license.
+    \item \textbf{License statement changed}: the file is present in the copy without a license, but its license
+          statement has been removed or altered.
+    \item \textbf{Other}: another cause; describe it in \emph{Notes}.
+    \item \textbf{Not applicable}: the license is not missing in any copy.
+  \end{itemize}
+  If copies without a license differ in their cause, choose the cause of the majority and describe the others in
+  \emph{Notes}.
+
+  \item \textbf{Record concise notes.} State the reason for any decision that was not straightforward, and identify the
+        relevant files and copies.
+\end{enumerate}
+
+\section*{Edge cases}
+\begin{itemize}
+  \item \textbf{A copy at the repository root.} If the \f{SKILL.md} of a copy lies directly at the repository root, the
+        files at the root are the skill's own files, and a root \f{LICENSE} is the license of that copy. Mention such
+        copies in \emph{Notes}.
+  \item \textbf{References without a file.} A \f{SKILL.md} that says ``Complete terms in LICENSE.txt'' in every copy,
+        while only some copies contain \f{LICENSE.txt}, is a case of a missing license file.
+  \item \textbf{Same file, different wording.} Two license files with different wording that state the same license
+        (e.g.\ two MIT texts with different copyright holders) are different files (Step 1) but the same license
+        (Step 3).
+  \item \textbf{Unfilled license templates.} A license text with unfilled fields (e.g.\ \f{Copyright (c) [year]
+        [fullname]} in an MIT text) is still that license.
+  \item \textbf{Placeholders.} Values such as \f{license: TBD} or \f{license: ""} are not licenses.
+\end{itemize}
+
+\section*{Quality rules}
+\begin{itemize}
+  \item Complete one row per skill; do not add, delete, sort or reorder rows, and edit only the yellow columns.
+  \item Do not leave \emph{Same files in every copy?}, \emph{Same license in every copy?}, \emph{License missing in some
+        copies?} or \emph{Cause of the missing license} empty.
+  \item Record what the files state, not what is likely or intended.
+  \item The example row at the top of the sheet illustrates the expected format and is not part of the sample.
+\end{itemize}
+
+\section*{Columns of the annotation sheet}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Column & Content \\
+\midrule
+Sample no., Skill folder, Skill name, Number of copies, Repositories of the copies & Identification of the skill and
+its copies (pre-filled; do not edit). \\
+Same files in every copy? & Yes, No or Unclear (Step 1). \\
+Files that differ & Files missing in some copies or with different content (Step 1). \\
+License of each copy -- as written & The license of every copy with its file, or none (Step 2). \\
+Same license in every copy? & Yes, No or Unclear (Step 3). \\
+License missing in some copies? & Yes, No or Unclear (Step 3). \\
+Cause of the missing license & License file missing, License statement changed, Other or Not applicable (Step 4). \\
+Notes & Reasons, relevant files and copies (Step 5). \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

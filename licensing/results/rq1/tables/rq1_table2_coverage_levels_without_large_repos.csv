@@ -1,0 +1,5 @@
+coverage_level,unique_skills,unique_skills_pct,unique_skills_ci95_low,unique_skills_ci95_high,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high
+skill license,7816,10.15,9.94,10.37,9160,11.01,10.8,11.23
+README license,698,0.91,0.84,0.98,727,0.87,0.81,0.94
+undetermined,133,0.17,0.15,0.2,293,0.35,0.31,0.39
+no license,68348,88.77,88.54,88.99,73013,87.76,87.54,87.98

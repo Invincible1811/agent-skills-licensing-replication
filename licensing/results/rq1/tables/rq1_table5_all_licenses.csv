@@ -1,0 +1,97 @@
+license_spdx,unique_skills,unique_skills_pct,unique_skills_ci95_low,unique_skills_ci95_high,skill_locations,skill_locations_pct,skill_locations_ci95_low,skill_locations_ci95_high
+MIT,5473,70.02,69.0,71.03,6413,70.01,69.06,70.94
+Apache-2.0,1672,21.39,20.5,22.32,2029,22.15,21.31,23.01
+AGPL-3.0-only,78,1.0,0.8,1.24,82,0.9,0.72,1.11
+BSD-3-Clause,63,0.81,0.63,1.03,64,0.7,0.55,0.89
+LicenseRef-scancode-proprietary-license,49,0.63,0.47,0.83,53,0.58,0.44,0.76
+CC-BY-4.0 AND Apache-2.0,49,0.63,0.47,0.83,49,0.53,0.4,0.71
+GPL-3.0-only,31,0.4,0.28,0.56,31,0.34,0.24,0.48
+ISC,30,0.38,0.27,0.55,30,0.33,0.23,0.47
+CC-BY-4.0,30,0.38,0.27,0.55,36,0.39,0.28,0.54
+AGPL-3.0-or-later,26,0.33,0.23,0.49,26,0.28,0.19,0.42
+CC-BY-SA-4.0,22,0.28,0.19,0.43,23,0.25,0.17,0.38
+MPL-2.0,20,0.26,0.17,0.39,20,0.22,0.14,0.34
+MIT-0,17,0.22,0.14,0.35,17,0.19,0.12,0.3
+LicenseRef-scancode-commercial-license AND BSD-3-Clause,16,0.2,0.13,0.33,29,0.32,0.22,0.45
+CC0-1.0,13,0.17,0.1,0.28,13,0.14,0.08,0.24
+MIT OR Apache-2.0,11,0.14,0.08,0.25,13,0.14,0.08,0.24
+CC-BY-NC-4.0,11,0.14,0.08,0.25,12,0.13,0.07,0.23
+CC-BY-NC-SA-4.0,11,0.14,0.08,0.25,11,0.12,0.07,0.21
+UPL-1.0,10,0.13,0.07,0.24,10,0.11,0.06,0.2
+GPL-3.0-or-later,10,0.13,0.07,0.24,10,0.11,0.06,0.2
+Unlicense,10,0.13,0.07,0.24,10,0.11,0.06,0.2
+MIT AND LicenseRef-scancode-other-permissive,10,0.13,0.07,0.24,10,0.11,0.06,0.2
+PolyForm-Noncommercial-1.0.0,10,0.13,0.07,0.24,10,0.11,0.06,0.2
+LGPL-3.0-or-later,10,0.13,0.07,0.24,10,0.11,0.06,0.2
+LGPL-3.0-only,9,0.12,0.06,0.22,9,0.1,0.05,0.19
+Unlicense OR MIT,8,0.1,0.05,0.2,8,0.09,0.04,0.17
+MIT AND CC-BY-SA-4.0,6,0.08,0.04,0.17,6,0.07,0.03,0.14
+Apache-2.0 AND CC-BY-4.0,6,0.08,0.04,0.17,17,0.19,0.12,0.3
+(MIT AND CC-BY-SA-4.0),6,0.08,0.04,0.17,6,0.07,0.03,0.14
+Elastic-2.0,6,0.08,0.04,0.17,7,0.08,0.04,0.16
+Apache-2.0 AND MIT,5,0.06,0.03,0.15,5,0.05,0.02,0.13
+GPL-2.0-or-later,5,0.06,0.03,0.15,5,0.05,0.02,0.13
+MIT AND CC-BY-4.0,3,0.04,0.01,0.11,3,0.03,0.01,0.1
+FSL-1.1-ALv2,3,0.04,0.01,0.11,3,0.03,0.01,0.1
+GPL-2.0-only,3,0.04,0.01,0.11,3,0.03,0.01,0.1
+0BSD,3,0.04,0.01,0.11,3,0.03,0.01,0.1
+LicenseRef-scancode-proprietary-license AND LicenseRef-scancode-warranty-disclaimer,3,0.04,0.01,0.11,3,0.03,0.01,0.1
+CC-BY-4.0 AND CC-BY-NC-4.0,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+LicenseRef-scancode-polyform-shield-1.0.0,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+MIT AND LicenseRef-scancode-warranty-disclaimer,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+CC-BY-4.0 AND MIT,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-other-permissive,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+AGPL-3.0-only AND AGPL-3.0-or-later,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+AGPL-3.0-or-later AND AGPL-3.0-only,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+BUSL-1.1 AND LicenseRef-scancode-proprietary-license AND Apache-2.0 AND LicenseRef-scancode-acter-psl-1.0,2,0.03,0.01,0.09,2,0.02,0.01,0.08
+BSD-2-Clause,2,0.03,0.01,0.09,3,0.03,0.01,0.1
+Apache-2.0 AND MIT AND (MIT AND Apache-2.0),1,0.01,0.0,0.07,1,0.01,0.0,0.06
+MIT AND LicenseRef-scancode-commons-clause,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-ms-rsl,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+((MIT OR Apache-2.0) AND Apache-2.0) AND Apache-2.0 AND MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+GPL-3.0-only AND MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+OFL-1.1,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 AND (MIT AND Apache-2.0 AND (MIT OR Apache-2.0)) AND (MIT AND LicenseRef-scancode-proprietary-license),1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-4.0 AND CC-BY-NC-SA-4.0 AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-warranty-disclaimer,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+AGPL-3.0-only AND GPL-1.0-or-later AND LicenseRef-scancode-proprietary-license,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-4.0 AND LicenseRef-scancode-other-copyleft AND CC-BY-SA-4.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+GPL-3.0-only AND LGPL-2.1-or-later,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+GPL-3.0-only AND GPL-3.0-or-later AND LicenseRef-scancode-public-domain,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+(BUSL-1.1 AND LicenseRef-scancode-acter-psl-1.0 AND LicenseRef-scancode-commercial-license AND MIT) AND (BUSL-1.1 AND MIT) AND MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-proprietary-license AND FTL AND LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-visual-numerics,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+BUSL-1.1,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+AGPL-3.0-only AND LicenseRef-scancode-proprietary-license AND GPL-3.0-only AND LicenseRef-scancode-warranty-disclaimer,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-ND-4.0 AND CC-BY-NC-4.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+"Apache-2.0"",",1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 AND LicenseRef-scancode-proprietary-license,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-unknown,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+((Apache-2.0 OR MIT) AND MIT AND Apache-2.0) AND Apache-2.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 AND (LicenseRef-scancode-generic-cla AND MIT AND BSD-3-Clause) AND MPL-2.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 OR MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-4.0 AND LicenseRef-scancode-proprietary-license,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 AND BSD-3-Clause AND MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-4.0 AND CC-BY-4.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-commercial-license AND LicenseRef-scancode-other-permissive AND MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+BUSL-1.1 AND LicenseRef-scancode-proprietary-license AND Apache-2.0 AND LicenseRef-scancode-generic-trademark,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+AGPL-3.0-or-later AND (AGPL-3.0-or-later OR LicenseRef-scancode-commercial-license),1,0.01,0.0,0.07,1,0.01,0.0,0.06
+BUSL-1.1 AND Apache-2.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+MIT AND LicenseRef-scancode-proprietary-license,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+"MIT"",",1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-SA-4.0 AND LicenseRef-scancode-other-copyleft AND CC-BY-NC-4.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 WITH LLVM-exception,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+GPL-3.0-only AND GPL-1.0-or-later AND GPL-3.0-or-later,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CAL-1.0 AND LicenseRef-scancode-boost-original AND MIT,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+Apache-2.0 AND Swift-exception,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+BUSL-1.1 AND (BUSL-1.1 AND GPL-1.0-or-later) AND (MIT AND BUSL-1.1),1,0.01,0.0,0.07,1,0.01,0.0,0.06
+(BSD-3-Clause OR Apache-2.0) AND Apache-2.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-proprietary-license,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+MIT AND CC-BY-4.0 AND LicenseRef-scancode-public-domain,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-4.0 AND CC-BY-NC-SA-4.0 AND LicenseRef-scancode-proprietary-license AND LicenseRef-scancode-warranty-disclaimer,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+SUL-1.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-warranty-disclaimer,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-4.0 AND LicenseRef-scancode-other-copyleft AND CC-BY-SA-4.0,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+LicenseRef-scancode-proprietary-license AND LicenseRef-scancode-warranty-disclaimer AND LicenseRef-scancode-other-permissive,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-NC-ND-4.0,1,0.01,0.0,0.07,2,0.02,0.01,0.08
+EUPL-1.2,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+CC-BY-SA-4.0 AND LicenseRef-scancode-other-copyleft,1,0.01,0.0,0.07,1,0.01,0.0,0.06
+FTL AND BSD-3-Clause AND MIT AND GPL-2.0-only AND Apache-2.0,1,0.01,0.0,0.07,2,0.02,0.01,0.08

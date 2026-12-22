@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{titleblue}{HTML}{34496E}
+\titleformat*{\section}{\large\bfseries}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.2ex}
+\setlength{\parindent}{0pt}
+\sloppy
+\setlength{\parskip}{0.6ex}
+\setlist{itemsep=0.6ex, topsep=0.6ex}
+\newcommand{\f}[1]{\texttt{#1}}
+
+\begin{document}
+
+{\color{titleblue}\LARGE Manual Skill--Repository License Comparison\par}
+\vspace{1.2ex}
+{\small Annotation guide for RQ2: How often does a skill's license differ from the licenses of the repository that
+hosts it, and are such differences in conflict?\par}
+\vspace{0.8ex}
+\hrule
+
+\section*{Purpose and materials}
+Each annotator independently determines, for every skill in the sample, the license of the skill, the licenses
+declared by the repository that hosts it, whether these are the same license, and whether the skill's license is
+compatible with the repository's licenses. The two annotations are later compared with each other and with the
+automated comparison. Annotators must work independently: do not discuss individual skills with the other annotator
+until both annotation sheets are complete.
+
+The materials are (i) the archive \f{rq2\_annotation\_sample\_286\_locations.zip}, (ii) the annotation sheet
+\f{rq2\_annotation\_sheet.xlsx}, and (iii) this guide. Before starting, enter your annotator code (as assigned) in the
+\emph{Annotator} cell at the top of the sheet.
+
+\section*{Setting up the workspace}
+\begin{enumerate}[label=(\alph*)]
+  \item Unzip the archive and open its top-level folder in VS Code (\emph{File $\rightarrow$ Open Folder}) or in
+        another IDE or editor that shows the folder tree. An IDE is required because several folders begin with a dot
+        (e.g.\ \f{.claude}, \f{.github}); these are hidden in Finder and Windows Explorer but visible in the IDE.
+  \item Each skill has one folder named \f{NNN\_skill-name}, where \f{NNN} is the \emph{Sample no.}\ in the sheet;
+        locate the folder by this number. Annotate the skills in the order of the sheet.
+  \item Inside a skill folder, every file is stored at its original path in the GitHub repository; the
+        \f{NNN\_skill-name} folder therefore corresponds to the root of the repository. The \f{SKILL.md} is located at
+        the path given in the \emph{SKILL.md path} column; the folder that contains it is the \emph{skill's own
+        folder}.
+  \item The folder contains only the files that may carry licensing information: the \f{SKILL.md} and the
+        license-bearing files of the skill's own folder and its subfolders, of the folders above it, and of the
+        repository root (license files, READMEs, package manifests such as \f{package.json}, \f{pyproject.toml} or
+        \f{Cargo.toml}, REUSE metadata, and notice files). Other repository files are not included.
+  \item Judge only from the files in the folder. Do not consult the repository on GitHub: it may have changed since
+        the data were collected. External sources may be used only to identify a license and to assess compatibility
+        (Step 4).
+  \item To search one skill, right-click its folder in the IDE and choose \emph{Find in Folder} (VS Code), or use the
+        global search (\f{Cmd/Ctrl+Shift+F}) with the folder entered in \emph{files to include}.
+\end{enumerate}
+
+\section*{Annotation algorithm}
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Identify the skill's license.} Consider only the skill's own files: the \f{SKILL.md}, the files in the
+        skill's own folder, and the files in its subfolders. Use the first declaration found in the following order:
+  \begin{enumerate}[label=(\alph*)]
+    \item the \f{license:} field in the YAML front matter of \f{SKILL.md} (the block between the two \f{-{}-{}-} lines
+          at the top of the file, including nested fields such as \f{metadata:} $\rightarrow$ \f{license:});
+    \item a license file in the skill's own folder (\f{LICENSE}, \f{LICENSE.md}, \f{LICENSE.txt}, \f{COPYING}, or a
+          REUSE \f{LICENSES/} subfolder);
+    \item a license stated in a README or in the license field of a package manifest in the skill's own folder.
+  \end{enumerate}
+  Every skill in the sample declares exactly one license in its own files. If you find a further license among the
+  skill's own files, record it in \emph{Notes}.
+
+  \item \textbf{Identify every license declared by the repository.} Consider the files outside the skill's own folder:
+  \begin{enumerate}[label=(\alph*)]
+    \item at the repository root (directly inside the \f{NNN\_skill-name} folder): license files (\f{LICENSE},
+          \f{LICENSE-AGPL}, \f{COPYING}, \f{UNLICENSE}, REUSE \f{LICENSES/}), READMEs (a \emph{License} section, a
+          license badge, or a sentence such as ``released under the MIT License''), package manifests and REUSE
+          metadata;
+    \item in the folders between the skill's own folder and the repository root: license files only.
+  \end{enumerate}
+  Record every distinct license that these files declare for the repository or its content. The \emph{main license}
+  of the repository is the license of its root license file; where there is none, that of its root README or package
+  manifest. Do not count \f{NOTICE} files, third-party listings, documents about licensing policy, contributor license
+  agreements or warranty disclaimers: they do not declare a license of the repository. A license that a README
+  attributes only to a dependency or to bundled third-party code is not a license of the repository; mention it in
+  \emph{Notes}.
+
+  \item \textbf{Record the licenses.}
+  \begin{itemize}
+    \item \emph{Skill license -- as written}: the declaration exactly as it appears, quoted briefly (e.g.\
+          \f{license: MIT}). For a full license text, copy its title line (e.g.\ ``MIT License''); if it has no
+          title, copy its first sentence.
+    \item \emph{Skill license -- file}: the file in which it is declared, with the folder in brackets where helpful
+          (e.g.\ \f{SKILL.md}, \f{LICENSE (skill folder)}).
+    \item \emph{Repository license -- as written}: each repository license, quoted briefly in the same way, the main
+          license first, separated by semicolons (e.g.\ ``MIT License; Apache License, Version 2.0'').
+    \item \emph{Repository license -- file}: the file of each repository license, in the same order, with its
+          folder in brackets (e.g.\ \f{LICENSE (repository root); README.md (repository root)}).
+  \end{itemize}
+  If the repository declares no license, leave both repository columns empty.
+
+  \item \textbf{Assess the licenses.} Consult official license texts and authoritative sources where needed: the SPDX
+        License List (\url{https://spdx.org/licenses/}), the OSADL Open Source License Compatibility Matrix
+        (\url{https://www.osadl.org/fileadmin/checklists/matrix.html}), and, for Creative Commons licenses, the
+        Creative Commons guidance on combining licenses
+        (\url{https://creativecommons.org/faq/}) and on compatible licenses
+        (\url{https://creativecommons.org/compatiblelicenses}). Assess compatibility in one direction: the repository
+        license is the license of the whole (the \emph{leading} license, a row of the OSADL matrix) and the skill
+        license is the license of the part it includes (a column of the OSADL matrix).
+  \begin{itemize}
+    \item \emph{Same license?}
+    \begin{itemize}
+      \item \textbf{Yes}: every license declared by the repository is the skill's license (e.g.\ an MIT skill in a
+            repository whose \f{LICENSE} and \f{README.md} both state MIT). Differences in wording or in the
+            copyright holder do not matter; differences in version or variant do (e.g.\ \f{GPL-3.0-only} and
+            \f{GPL-3.0-or-later}, or CC BY 4.0 and CC BY-SA 4.0, are different licenses).
+      \item \textbf{No}: at least one license declared by the repository differs from the skill's license, or the
+            repository declares no license.
+      \item \textbf{Unclear}: a license cannot be identified with confidence. Explain the reason in \emph{Notes}.
+    \end{itemize}
+    \item \emph{Compatible?}
+    \begin{itemize}
+      \item \textbf{Yes}: every license declared by the repository permits the inclusion of the skill's license.
+            If \emph{Same license?} is Yes, \emph{Compatible?} is Yes.
+      \item \textbf{No}: at least one license declared by the repository does not permit the inclusion of the
+            skill's license (e.g.\ a GPL-3.0 skill in a repository licensed under MIT). Name the conflicting
+            repository license in \emph{Notes}. Where one declaration offers a choice of licenses (e.g.\ ``MIT or
+            Apache-2.0''), the choice that permits the inclusion applies.
+      \item \textbf{Unknown}: no repository license is incompatible, but the compatibility of at least one cannot be
+            determined from the sources above (e.g.\ a custom or proprietary license, or a license of a repository
+            license file that cannot be identified).
+      \item \textbf{Not applicable}: the repository declares no license.
+    \end{itemize}
+  \end{itemize}
+
+  \item \textbf{Record concise notes.} State the reason for any decision that was not straightforward, and identify
+        the relevant files. Mention licenses of dependencies and bundled components where relevant.
+\end{enumerate}
+
+\section*{Edge cases}
+\begin{itemize}
+  \item \textbf{Several license files at the root.} Files such as \f{LICENSE}, \f{LICENSE-AGPL} and
+        \f{LICENSE-COMMERCIAL} each declare a license of the repository; record each of them.
+  \item \textbf{A README that describes licensing.} A README may state the repository's license, list the licenses of
+        dependencies, or both. Record only the licenses that the README states for the repository or its content.
+  \item \textbf{A license file in a folder above the skill} (e.g.\ \f{plugins/LICENSE} above
+        \f{plugins/x/skills/y/}) declares a license of that part of the repository; record it as a repository license
+        with its folder.
+  \item \textbf{Unfilled license templates.} A license text with unfilled fields (e.g.\ \f{Copyright (c) [year]
+        [fullname]} in an MIT text) is still that license.
+  \item \textbf{Placeholders.} Values such as \f{license: TBD}, \f{license: ""}, or ``see LICENSE'' without a
+        corresponding file are not licenses.
+  \item \textbf{Files in another language.} Record any license that such a file declares in the same way, and state
+        the language in \emph{Notes}.
+\end{itemize}
+
+\section*{Quality rules}
+\begin{itemize}
+  \item Complete one row per skill; do not add, delete, sort or reorder rows, and edit only the yellow columns.
+  \item Do not leave \emph{Same license?} or \emph{Compatible?} empty.
+  \item Record what the files state, not what is likely or intended.
+  \item The example row at the top of the sheet illustrates the expected format and is not part of the sample.
+\end{itemize}
+
+\section*{Columns of the annotation sheet}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Column & Content \\
+\midrule
+Sample no., Skill folder, Skill name, Repository, SKILL.md path & Identification of the skill (pre-filled; do not edit). \\
+Skill license -- as written / file & The skill's license and its file (Steps 1 and 3). \\
+Repository license -- as written / file & Every license declared by the repository and its file, the main license
+first (Steps 2 and 3). \\
+Same license? & Yes, No or Unclear (Step 4). \\
+Compatible? & Yes, No, Unknown or Not applicable (Step 4). \\
+Notes & Reasons, relevant files, conflicting repository licenses and licenses of dependencies (Steps 4 and 5). \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

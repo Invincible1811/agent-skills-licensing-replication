@@ -1,0 +1,48 @@
+{
+  "started_utc": "2026-12-22T18:57:08+00:00",
+  "settings": {
+    "archive": "population_archive/population_archive.tar.gz",
+    "index": "None",
+    "skill_files": "preprocessing/results/skill_files.csv",
+    "license_files": "data/license_files.csv",
+    "population": "preprocessing/results/target_population.csv",
+    "out": "licensing/results",
+    "work": "licensing/results_work_fixed2",
+    "locations": "None",
+    "skip_detection": "False",
+    "workers": "3",
+    "min_score": "90.0",
+    "timeout": "60",
+    "confidence": "0.9",
+    "margin": "0.1",
+    "seed": "2027",
+    "no_sample": "True",
+    "top": "20",
+    "large_repo": "1000"
+  },
+  "counts": {
+    "skill_locations": 83193,
+    "unique_skills": 76995,
+    "skill_file_pairs": 258234,
+    "distinct_files": 84885
+  },
+  "coverage_levels_of_locations": {
+    "inherited license": 59677,
+    "undetermined": 173,
+    "README license": 5937,
+    "no license": 8236,
+    "skill-level license": 9170
+  },
+  "scan_statuses": {
+    "none": 3466,
+    "unknown": 703,
+    "identified": 11941
+  },
+  "versions": {
+    "python": "3.11.10",
+    "duckdb": "2.0.1",
+    "scancode_toolkit": "33.0.0",
+    "platform": "macOS-27.2-arm64-arm-64bit"
+  },
+  "finished_utc": "2026-12-22T19:20:11+00:00"
+}
