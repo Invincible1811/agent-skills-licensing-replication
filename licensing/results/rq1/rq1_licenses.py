@@ -1130,21 +1130,21 @@ def write_annotation_sheet(rows, path):
     ws["B2"].fill, ws["B2"].border = yellow, border
     ws["C2"] = "Enter your annotator code in the yellow cell."
     ws["C2"].font = grey_note
-    ws["A3"] = ("Fill in the yellow columns (F–K) only, following rq1_annotation_guide.pdf. Columns A–E identify the "
+    ws["A3"] = ("Fill in the yellow columns (E–J) only, following rq1_annotation_guide.pdf. Columns A–D identify the "
                 "skill and must not be edited. Row 5 is an example and is not part of the sample.")
     ws["A3"].font = grey_note
 
-    header = ["Sample no.", "Skill folder", "Skill name", "Repository", "SKILL.md path", "License present?",
+    header = ["Sample no.", "Skill folder", "Skill name", "Repository", "License present?",
               "License 1 – as written", "License 1 – file", "License 2 – as written", "License 2 – file", "Notes"]
     example = ["Example", "000_example-skill", "example-skill", "example-owner/example-repo",
-               ".claude/skills/example-skill/SKILL.md", "Yes", "license: MIT", "SKILL.md",
+               "Yes", "license: MIT", "SKILL.md",
                "Licensed under the Apache License, Version 2.0", "LICENSE (skill folder)",
                "SKILL.md and the skill folder's LICENSE declare different licenses. README.md mentions FFmpeg (GPL), "
                "a dependency."]
     ws.append(header)
     ws.append(example)
-    for no, folder, name, repo, path_ in rows:
-        ws.append([no, folder, name, repo, path_, None, None, None, None, None, None])
+    for no, folder, name, repo in rows:
+        ws.append([no, folder, name, repo] + [None] * 6)
 
     for cell in ws[4]:
         cell.font = Font(bold=True, color="FFFFFF")
@@ -1157,23 +1157,23 @@ def write_annotation_sheet(rows, path):
         cell.alignment = Alignment(wrap_text=True, vertical="top")
         cell.border = border
     last = 5 + len(rows)
-    for row in ws.iter_rows(min_row=6, max_row=last, max_col=11):
+    for row in ws.iter_rows(min_row=6, max_row=last, max_col=10):
         for cell in row:
             cell.alignment = Alignment(wrap_text=True, vertical="top")
             cell.border = border
-            if cell.column >= 6:
+            if cell.column >= 5:
                 cell.fill = yellow
     ws.row_dimensions[1].height = 18
     ws.row_dimensions[4].height = 32
     ws.row_dimensions[5].height = 45
-    for col, width in zip("ABCDEFGHIJK", [9, 34, 26, 30, 44, 12, 36, 26, 36, 26, 48]):
+    for col, width in zip("ABCDEFGHIJ", [9, 34, 26, 30, 12, 36, 26, 36, 26, 48]):
         ws.column_dimensions[col].width = width
     ws.freeze_panes = "C5"
-    ws.auto_filter.ref = f"A4:K{last}"
+    ws.auto_filter.ref = f"A4:J{last}"
     ws.sheet_view.zoomScale = 110
     present = DataValidation(type="list", formula1='"Yes,No,Unclear"', allow_blank=True)
     ws.add_data_validation(present)
-    present.add(f"F6:F{last}")
+    present.add(f"E6:E{last}")
     wb.save(path)
 
 
@@ -1236,7 +1236,7 @@ def rq1_verification_sample(con, args):
                     "detected_coverage_level", "detected_all_licenses"])
         for r in skl:
             w.writerow([r[0], folder[r[0]], *r[1:11], r[11] or ""])
-    write_annotation_sheet([(r[0], folder[r[0]].split("/", 1)[1], r[2], r[3], r[4]) for r in skl],
+    write_annotation_sheet([(r[0], folder[r[0]].split("/", 1)[1], r[2], r[3]) for r in skl],
                            mv / "rq1_annotation_sheet.xlsx")
 
     log(f"verification sample: extracting {len(want):,} files from the archive")

@@ -577,21 +577,21 @@ def write_annotation_sheet(rows, path):
     ws["B2"].fill, ws["B2"].border = yellow, border
     ws["C2"] = "Enter your annotator code in the yellow cell."
     ws["C2"].font = grey_note
-    ws["A3"] = ("Fill in the yellow columns (F–L) only, following rq2_annotation_guide.pdf. Columns A–E identify the "
+    ws["A3"] = ("Fill in the yellow columns (E–K) only, following rq2_annotation_guide.pdf. Columns A–D identify the "
                 "skill and must not be edited. Row 5 is an example and is not part of the sample.")
     ws["A3"].font = grey_note
 
-    header = ["Sample no.", "Skill folder", "Skill name", "Repository", "SKILL.md path",
+    header = ["Sample no.", "Skill folder", "Skill name", "Repository",
               "Skill license – as written", "Skill license – file", "Repository license – as written",
               "Repository license – file", "Same license?", "Compatible?", "Notes"]
     example = ["Example", "000_example-skill", "example-skill", "example-owner/example-repo",
-               "skills/example-skill/SKILL.md", "license: GPL-3.0", "SKILL.md", "MIT License",
+               "license: GPL-3.0", "SKILL.md", "MIT License",
                "LICENSE (repository root)", "No", "No",
                "GPL-3.0 skill inside an MIT repository; the repository cannot be distributed under MIT alone."]
     ws.append(header)
     ws.append(example)
-    for no, folder, name, repo, path_ in rows:
-        ws.append([no, folder, name, repo, path_] + [None] * 7)
+    for no, folder, name, repo in rows:
+        ws.append([no, folder, name, repo] + [None] * 7)
 
     for cell in ws[4]:
         cell.font = Font(bold=True, color="FFFFFF")
@@ -604,26 +604,26 @@ def write_annotation_sheet(rows, path):
         cell.alignment = Alignment(wrap_text=True, vertical="top")
         cell.border = border
     last = 5 + len(rows)
-    for row in ws.iter_rows(min_row=6, max_row=last, max_col=12):
+    for row in ws.iter_rows(min_row=6, max_row=last, max_col=11):
         for cell in row:
             cell.alignment = Alignment(wrap_text=True, vertical="top")
             cell.border = border
-            if cell.column >= 6:
+            if cell.column >= 5:
                 cell.fill = yellow
     ws.row_dimensions[1].height = 18
     ws.row_dimensions[4].height = 32
     ws.row_dimensions[5].height = 45
-    for col, width in zip("ABCDEFGHIJKL", [9, 34, 26, 30, 44, 34, 26, 34, 26, 12, 14, 48]):
+    for col, width in zip("ABCDEFGHIJK", [9, 34, 26, 30, 34, 26, 34, 26, 12, 14, 48]):
         ws.column_dimensions[col].width = width
     ws.freeze_panes = "C5"
-    ws.auto_filter.ref = f"A4:L{last}"
+    ws.auto_filter.ref = f"A4:K{last}"
     ws.sheet_view.zoomScale = 110
     same = DataValidation(type="list", formula1='"Yes,No,Unclear"', allow_blank=True)
     compatible = DataValidation(type="list", formula1='"Yes,No,Unknown,Not applicable"', allow_blank=True)
     ws.add_data_validation(same)
     ws.add_data_validation(compatible)
-    same.add(f"J6:J{last}")
-    compatible.add(f"K6:K{last}")
+    same.add(f"I6:I{last}")
+    compatible.add(f"J6:J{last}")
     wb.save(path)
 
 
@@ -668,7 +668,7 @@ def rq2_verification_sample(con, args):
                     "detected_conflicting_repo_licenses", "detected_compatibility_basis"])
         for r in sample:
             w.writerow([r[0], folder[r[0]], *r[1:]])
-    write_annotation_sheet([(r[0], folder[r[0]].split("/", 1)[1], r[2], r[3], r[4]) for r in sample],
+    write_annotation_sheet([(r[0], folder[r[0]].split("/", 1)[1], r[2], r[3]) for r in sample],
                            mv / "rq2_annotation_sheet.xlsx")
 
     files = con.execute(f"""
